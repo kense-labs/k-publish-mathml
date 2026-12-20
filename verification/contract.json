@@ -1,0 +1,8 @@
+{
+  "scope": "MathML 数学公式标记解析器，校验 <math>...</math> 根元素、数学原子令牌 (<mi>/<mn>/<mo>) 存在性与尖括号配对。",
+  "domain": "合法公式、空公式、缺闭合标签与尖括号失配共 16 组 MathML 验证。",
+  "mutant": [
+    "    if tokens <= 0 {",
+    "    if tokens < 0 {"
+  ]
+}
