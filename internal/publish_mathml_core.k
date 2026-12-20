@@ -1,4 +1,4 @@
-namespace core;
+namespace publish_mathml_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace publish_mathml;
 
 import std;
-import .internal.core;
+import .internal.publish_mathml_core;
 
 struct MathMlFormula {
     ok:          bool = false,
@@ -17,7 +17,7 @@ fn mathml_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn parse_formula(xml: const u8[:]) -> MathMlFormula {
-    if core::find_m(xml, 0, "<math") < 0 || core::find_m(xml, 0, "</math>") < 0 {
+    if publish_mathml_core::find_m(xml, 0, "<math") < 0 || publish_mathml_core::find_m(xml, 0, "</math>") < 0 {
         return MathMlFormula { ok: false, rc: 1, .. };
     }
     var depth: i64 = 0;
@@ -26,7 +26,7 @@ fn parse_formula(xml: const u8[:]) -> MathMlFormula {
         else if xml[i] == 62 { depth -= 1; if depth < 0 { return MathMlFormula { ok: false, rc: 2, .. }; } }
     }
     if depth != 0 { return MathMlFormula { ok: false, rc: 2, .. }; }
-    let tokens = core::count_m(xml, "<mi>") + core::count_m(xml, "<mn>") + core::count_m(xml, "<mo>");
+    let tokens = publish_mathml_core::count_m(xml, "<mi>") + publish_mathml_core::count_m(xml, "<mn>") + publish_mathml_core::count_m(xml, "<mo>");
     if tokens <= 0 {
         return MathMlFormula { ok: false, rc: 3, .. };
     }
