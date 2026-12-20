@@ -1,6 +1,6 @@
 # k-publish-mathml
 
-K1955 · 数学公式标记 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1955 · 数学公式标记 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 MathML 数学公式标记解析器，校验 <math>...</math> 根元素、数学原子令牌 (<mi>/<mn>/<mo>) 存在性与尖括号配对。
 
@@ -11,7 +11,7 @@ MathML 数学公式标记解析器，校验 <math>...</math> 根元素、数学�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import publish_mathml;`：
 
 ```sh
-k add kense-labs/k-publish-mathml --version "^0.1.0"
+k add kense-labs/k-publish-mathml --version "^0.1.1"
 k lock
 k audit
 ```
