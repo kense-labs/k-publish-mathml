@@ -9,14 +9,14 @@ struct MathMlFormula {
     token_count: i64  = 0,
 }
 
-fn mathml_diagnostic(rc: i64) -> const u8[:] {
+inline fn mathml_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_math_envelope"; }
     if rc == 2 { return "unbalanced_xml_angles"; }
     return "empty_mathml_formula";
 }
 
-fn parse_formula(xml: const u8[:]) -> MathMlFormula {
+inline fn parse_formula(xml: const u8[:]) -> MathMlFormula {
     if publish_mathml_core::find_m(xml, 0, "<math") < 0 || publish_mathml_core::find_m(xml, 0, "</math>") < 0 {
         return MathMlFormula { ok: false, rc: 1, .. };
     }
